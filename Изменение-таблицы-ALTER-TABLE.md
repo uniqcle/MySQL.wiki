@@ -35,3 +35,19 @@ ALTER TABLE user2
 `ALTER TABLE ``ships`` 
   DROP INDEX ``class_ship``;`
 ```
+
+#### Создание индекса, Ключей
+```sql
+-- Создание индекса на колонку 
+ALTER TABLE db.table ADD INDEX (column);
+
+ALTER TABLE `ships` ADD INDEX(`class_ship`);
+
+--Удаление индекса 
+`ALTER TABLE ``ships`` DROP INDEX ``class_ship``;`
+
+--Добавление Foreign Key
+ALTER TABLE books
+  ADD FOREIGN KEY (author_id)
+  REFERENCES authors(id);
+```
