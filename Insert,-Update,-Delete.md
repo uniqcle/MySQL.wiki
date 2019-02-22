@@ -40,7 +40,7 @@ INSERT INTO `customers` (`cnum`, `cname`, `city`, `rating`, `snum`) VALUES
 (2008, 'Cisneros', 'San Jose', 300, 1007),
 (2007, 'Pereira', 'Rome', 100, 1004),
 (2010, 'Dickens', 'LA', NULL, 1001);
-====================
+----------------------------------------
 
 INSERT INTO `orders` (`onum`, `amt`, `odate`, `cnum`, `snum`) VALUES
 (3001, 18.69, '1990-03-10', 2008, 1007),
@@ -53,7 +53,7 @@ INSERT INTO `orders` (`onum`, `amt`, `odate`, `cnum`, `snum`) VALUES
 (3008, 4723.00, '1990-05-10', 2006, 1001),
 (3010, 1309.95, '1990-06-10', 2004, 1002),
 (3011, 9891.88, '1990-06-10', 2006, 1001);
-=====================
+----------------------------------------
 
 INSERT INTO `salers` (`snum`, `sname`, `city`, `comm`) VALUES
 (1001, 'Peel', 'London', 0.12),
