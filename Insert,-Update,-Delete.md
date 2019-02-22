@@ -63,7 +63,8 @@ INSERT INTO `salers` (`snum`, `sname`, `city`, `comm`) VALUES
 (1003, 'Axelrod', 'New York', 0.10);
 
 --А также такая запись
-INSERT INTO customers2 SET cname='Вася Пупкин', city='Васюки', rating=150, snum=1002, text='Какой-то текст';
+INSERT INTO customers2 
+  SET cname='Вася Пупкин', city='Васюки', rating=150, snum=1002, text='Какой-то текст';
 ```
 
 
