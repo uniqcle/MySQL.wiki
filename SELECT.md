@@ -386,3 +386,56 @@ SELECT `sname`, MIN(`comm`)
 FROM `salers` 
 GROUP BY `sname
 ```
+#### ORDER BY #### 
+-- Выборка и сортировака по имени
+SELECT * 
+  FROM category 
+  ORDER BY name;
+
+-- Вывести все категории товаров и отсортировать их по размеру скидки. Восходящая + Можно добавить ASC
+SELECT * 
+  FROM category 
+  ORDER BY discount; 
+
+-- Вывести все категории товаров и отсортировать их по размеру скидки. Нисходящая
+SELECT * 
+  FROM category 
+  ORDER BY discount DESC;
+
+-- Вывести все категории с ненулевой скидкой, и отсортировать их по размеру скидки в обратном порядке
+SELECT * 
+  FROM category 
+  WHERE discount <> 0 
+  ORDER BY discount DESC;
+
+-- 4
+SELECT * 
+  FROM orders 
+  ORDER BY onum;
+
+-- 5
+SELECT * 
+  FROM salers 
+  ORDER BY sname ASC;
+
+-- 6
+SELECT * 
+  FROM salers 
+  ORDER BY sname DESC;
+
+-- 7
+SELECT snum, amt, odate 
+  FROM orders 
+  ORDER BY snum, amt;
+
+-- 8
+SELECT snum, amt, odate 
+  FROM orders 
+  ORDER BY snum DESC, amt DESC;
+
+--Выберите все заказы за 1990-03-10 из таблицы orders, упорядочив их по сумме в порядке возрастания
+SELECT onum as 'Номер', amt 
+	FROM orders 
+	WHERE odate = '1990-03-10' 
+	ORDER BY amt ASC; 
+```
