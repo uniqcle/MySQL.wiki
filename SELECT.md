@@ -336,7 +336,7 @@ SELECT *
   WHERE cname LIKE '%n' AND NOT LIKE 'D%';
 ```
 #### GROUP BY ####
-
+```sql
 -- 9
 SELECT snum, MAX(amt), odate 
   FROM orders 
