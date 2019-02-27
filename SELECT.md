@@ -219,3 +219,28 @@ SELECT cname
   FROM customers 
   WHERE snum IN(SELECT snum FROM salers WHERE sname IN('Peel', 'Motika'));
 ```
+
+#### BETWEEN ####
+ (Диапазон) 
+```sql
+--Диапазон чисел
+SELECT * FROM salers WHERE comm BETWEEN 0.11 AND 0.15;
+
+-- Диапазон названий
+SELECT * FROM salers WHERE sname BETWEEN 'A' AND 'Z';
+
+-- 5
+SELECT * 
+  FROM salers 
+  WHERE (comm BETWEEN 0.11 AND 0.15) AND comm NOT IN (0.11, 0.15);
+
+Выберет все ряды из таблицы заказов (orders) за март-апрель
+SELECT * 
+  FROM orders 
+  WHERE odate BETWEEN '1990-03-10' AND '1990-04-10'; 
+
+Выведет всех клиентов, чьи имена находятся в диапазоне A-G включительно.
+SELECT cname 
+  FROM customers 
+  WHERE cname BETWEEN 'A' AND 'G'; 
+```
