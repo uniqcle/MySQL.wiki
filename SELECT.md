@@ -64,3 +64,135 @@ SELECT DISTINCT odate
 >= больше или равно
 <= меньше или равно
 ```
+
+```sql
+SELECT id, name 
+  FROM category 
+  WHERE name ='Мужская одежда'; 
+
+SELECT name 
+  FROM category 
+  WHERE id = '2';
+
+-- Вывести категории у которых скидка не равна нулю. 
+SELECT * 
+  FROM category 
+  WHERE discount <> 0;
+
+-- Вывести категории у которых скидка больше 5. 
+SELECT * 
+  FROM category 
+  WHERE discount > 5;
+
+-- Вывести категории у которых скидка больше 5 и меньше 15. 
+SELECT * 
+  FROM category 
+  WHERE discount > 5 AND discount < 15;
+
+-- вывести категории у которых скидка меньше 5 или больше или равен 10
+SELECT * 
+  FROM category 
+  WHERE (discount > 5) OR (discount >=10);
+
+-- Вывести покупателей, у кот. Рейтинг ниже 100 и это не Рим.
+SELECT * 
+  FROM customers 
+  WHERE rating <= 100 AND NOT city = 'Rome';
+
+-- 5 
+SELECT odate, amt 
+  FROM orders 
+  WHERE odate = '1990-04-10';
+
+-- 7
+SELECT amt 
+  FROM orders 
+  WHERE amt > 1000;
+
+-- 8
+SELECT sname, city 
+  FROM salers 
+  WHERE city <> 'London';
+
+-- 9
+SELECT sname, city 
+  FROM salers 
+  WHERE sname > 'Motika';
+
+-- AND (И), OR (ИЛИ), NOT (НЕ)
+
+-- 11
+SELECT * 
+  FROM orders 
+  WHERE amt > 1000 AND odate = '1990-06-10';
+
+-- 12
+SELECT amt 
+  FROM orders 
+  WHERE amt > 1000 AND amt < 4000;
+
+-- 13
+SELECT * 
+  FROM salers 
+  WHERE city = 'London' AND comm > 0.11;
+
+-- 14
+SELECT * 
+  FROM salers 
+  WHERE city = 'London' OR comm > 0.11;
+
+-- 15
+SELECT * 
+  FROM customers 
+  WHERE NOT city = 'London';
+
+-- 16
+SELECT * 
+FROM  orders 
+	WHERE NOT ((odate = '1990-03-10' AND snum > 1002) OR amt > 2000.00);
+-- инвертированный результат 3003, 3009, 3007, 3010
+-- результат без инверсии (без учета NOT) 3001, 3002, 3006, 3005, 3008, 3011
+
+-- Выберите из таблицы заказов (orders) номера всех заказов, их суммы и даты.
+SELECT onum, amt, odate 
+  FROM orders;
+
+-- Выберет строки из таблицы клиентов (customers), номер продавца которых равен 1001.
+SELECT * 
+  FROM customers 
+  WHERE snum = 1001;
+
+-- Выберите имена клиентов города San Jose и их рейтинг из таблицы клиентов (customers).
+SELECT cname, rating 
+  FROM customers 
+  WHERE city = 'San Jose';
+
+-- Выберите идентификаторы продавцов из таблицы заказов (orders), при этом исключите повторы.
+SELECT DISTINCT snum 
+  FROM orders;
+
+-- Получите все ряды из таблицы заказов (orders), где сумма заказа больше 1000.
+SELECT * 
+  FROM orders 
+  WHERE amt > 1000;
+
+-- Выберите название города и имена продавцов в Лондоне с размером комиссионных выше 0.11 из таблицы продавцов (salers).
+SELECT city, sname 
+  FROM salers 
+  WHERE city = 'London' AND comm > 0.11;
+
+-- Выберите всех клиентов из таблицы клиентов (customers), у которых рейтинг меньше или равен 100 и они при этом не из Рима. В запросе должен использоваться оператор NOT.
+SELECT * 
+  FROM customers 
+  WHERE rating <= 100 AND NOT city = 'Rome';
+
+-- Упростите запрос: "SELECT * FROM salers WHERE comm < 0.12 OR comm = 0.12;".
+SELECT * FROM salers 
+  WHERE comm <= 0.12;
+
+-- Подумайте, что будет выбрано в результате следующего запроса: 
+"SELECT * FROM orders
+        WHERE (amt < 1000 OR NOT (odate = '1990-03-10' AND cnum > 2003));"
+-- ряды первой части условия 3001, 3003, 3007
+-- ряды второй части условия 3005, 3009, 3008, 3010, 3011
+```
