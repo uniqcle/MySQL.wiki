@@ -244,3 +244,26 @@ SELECT cname
   FROM customers 
   WHERE cname BETWEEN 'A' AND 'G'; 
 ```
+#### IS NULL ####
+
+```sql
+-- Вывести продавцов у которых нет имен
+SELECT * 
+  FROM salers 
+  WHERE sname IS NULL;
+
+-- 2
+SELECT sname 
+  FROM salers 
+  WHERE sname IS NOT NULL;
+
+-- Задание: Выберите все ряды с NULL-значениями из таблицы продавцов.
+SELECT * 
+  FROM customers 
+  WHERE cname IS NULL;
+
+-- Вывести категории у которых есть названия. Т.е не равно NULL
+SELECT * 
+  FROM category 
+  WHERE name IS NOT NULL;
+```
