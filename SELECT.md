@@ -387,6 +387,7 @@ FROM `salers`
 GROUP BY `sname
 ```
 #### ORDER BY #### 
+```sql
 -- Выборка и сортировака по имени
 SELECT * 
   FROM category 
