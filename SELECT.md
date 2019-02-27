@@ -267,3 +267,71 @@ SELECT *
   FROM category 
   WHERE name IS NOT NULL;
 ```
+#### LIKE ####
+Знак % указывает СУБД принимать все символы после слова и до  независимо от их количества.
+```sql
+SELECT * FROM `salers` 
+  WHERE sname LIKE 'P%l';
+
+
+-- 9  "%" - любое кол-во любых символов
+SELECT * 
+  FROM salers 
+  WHERE sname LIKE 'Mot%';
+
+-- 10
+SELECT * 
+  FROM salers 
+  WHERE sname LIKE '%kin';
+
+-- 11  "_" - 1 любой символ
+SELECT * 
+  FROM salers 
+  WHERE sname LIKE 'P__l';
+
+SELECT * 
+  FROM `salers` 
+  WHERE sname NOT LIKE 'P__l';
+
+
+-- 12
+SELECT * 
+  FROM salers 
+  WHERE sname LIKE '\_';
+
+-- 13
+SELECT * 
+  FROM salers 
+  WHERE sname LIKE '\%';
+
+-- 14
+SELECT * 
+  FROM salers 
+  WHERE sname = 'd\'Artanian';
+
+-- 15
+SELECT * 
+  FROM salers 
+  WHERE sname LIKE '%fk%';
+
+-- 16
+SELECT * 
+  FROM salers 
+  WHERE sname NOT LIKE '%fk%';
+
+-- Всех представителей, чьи имена начинаются с латинской литеры "C".
+SELECT * 
+  FROM customers 
+  WHERE cname LIKE 'C%'; 
+
+-- Выберите всех представителей, чьи имена начинаются на латинскую литеру "D" и при этом заканчиваются  на латинскую литеру "n". Выборка проведите 2-мя различными способами (2 различных запроса, дающих одинаковый результат).
+
+SELECT * 
+  FROM customers 
+  WHERE cname  LIKE 'D%s';
+
+-- Выберите всех представителей, чьи имена заканчиваются на латинскую литеру "n", но при этом не начинаются на латинскую литеру "D".
+SELECT * 
+  FROM customers 
+  WHERE cname LIKE '%n' AND NOT LIKE 'D%';
+```
