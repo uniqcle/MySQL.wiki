@@ -196,3 +196,26 @@ SELECT * FROM salers
 -- ряды первой части условия 3001, 3003, 3007
 -- ряды второй части условия 3005, 3009, 3008, 3010, 3011
 ```
+#### IN ####
+```sql
+SELECT sname, city 
+  FROM salers 
+  WHERE city = 'London' OR city = "NEW YORK" OR city = "Barcelona"; 
+-- или
+SELECT sname, city 
+  FROM salers 
+  WHERE city IN ('London', 'New York', 'Barcelona');
+
+-- 2
+SELECT * 
+  FROM salers 
+  WHERE comm IN (0.11, 0.12, 0.13, 0.15);
+
+-- Всех клиентов (таблица customers) продавцов Peel и Motika.
+SELECT snum FROM salers WHERE sname IN('Peel', 'Motika');
+SELECT cname FROM customers WHERE snum IN(1001, 1004);
+
+SELECT cname 
+  FROM customers 
+  WHERE snum IN(SELECT snum FROM salers WHERE sname IN('Peel', 'Motika'));
+```
