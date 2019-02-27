@@ -7,13 +7,13 @@
 * [SELECT](https://github.com/uniqcle/MySQL/wiki/SELECT) 
   - [WHERE](https://github.com/uniqcle/MySQL/wiki/SELECT#where) [Comparison]
   - [IN](https://github.com/uniqcle/MySQL/wiki/SELECT#in)
-  - [BETWEEN]
-  - [IS NULL]
-  - [LIKE]
-  - GROUP BY
-  - ORDER BY
-  - LIMIT
-  - OFFSET
+  - [BETWEEN](https://github.com/uniqcle/MySQL/wiki/SELECT#between)
+  - [IS NULL](https://github.com/uniqcle/MySQL/wiki/SELECT#is-null)
+  - [LIKE](https://github.com/uniqcle/MySQL/wiki/SELECT#like)
+  - [GROUP BY](https://github.com/uniqcle/MySQL/wiki/SELECT#group-by)
+  - [ORDER BY](https://github.com/uniqcle/MySQL/wiki/SELECT#order-by)
+  - [LIMIT](https://github.com/uniqcle/MySQL/wiki/SELECT#limit)
+  - [OFFSET](https://github.com/uniqcle/MySQL/wiki/SELECT#offset)
 * Объединение таблиц
 * Вложенные запросы
 * Подзапросы с выражениями ANY, IN, SOME
