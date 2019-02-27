@@ -440,3 +440,42 @@ SELECT onum as 'Номер', amt
 	WHERE odate = '1990-03-10' 
 	ORDER BY amt ASC; 
 ```
+#### LIMIT #### 
+```sql
+-- Вывести первые 2 категории товаров
+SELECT * 
+  FROM category 
+  LIMIT 2; 
+
+-- Вывести первые 2 категории товаров по имени
+SELECT * 
+  FROM category 
+  ORDER BY name 
+  LIMIT 2;
+
+-- Вывести первые 2 категории со скидкой не равной 0
+SELECT * FROM category 
+  WHERE discount <>0 LIMIT 2;
+
+-- 3
+SELECT sname, comm*100, '%' 
+  FROM salers;
+
+-- Выберите 2 последних заказа из таблицы orders
+SELECT * 
+	FROM orders
+    	ORDER BY odate DESC
+    	LIMIT 2 ; 
+
+-- 13
+SELECT * 
+  FROM salers 
+  ORDER BY snum DESC 
+  LIMIT 1;
+```
+
+#### OFFSET ####
+Смещение
+```sql
+SELECT * FROM `product` WHERE status = 1 ORDER BY id LIMIT 6 OFFSET 6;
+```
