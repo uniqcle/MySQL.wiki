@@ -335,3 +335,54 @@ SELECT *
   FROM customers 
   WHERE cname LIKE '%n' AND NOT LIKE 'D%';
 ```
+#### GROUP BY ####
+
+-- 9
+SELECT snum, MAX(amt), odate 
+  FROM orders 
+  GROUP BY snum;
+
+-- 10
+SELECT snum, odate, MAX(amt) 
+  FROM orders 
+  GROUP BY snum 
+  ORDER BY 3;
+
+-- 11
+SELECT * 
+  FROM salers 
+  LIMIT 2;
+
+-- 12
+SELECT * 
+  FROM salers 
+  LIMIT 0, 2;
+
+-- 13
+SELECT snum, MAX(amt) 
+  FROM orders 
+  GROUP BY snum;
+
+-- 14
+SELECT snum, MAX(amt) AS res 
+  FROM orders 
+  GROUP BY snum 
+  HAVING res > 2000;
+
+-- 15
+SELECT snum, MAX(amt) 
+  FROM orders 
+  GROUP BY snum 
+  HAVING COUNT(snum) > 2;
+
+-- Получите список городов (без повторов) и максимальный рейтинг для каждого из них из таблицы customers.
+SELECT ccity, MAX(DISTINCT `rating`) 
+  FROM customers 
+  GROUP BY `ccity`;
+
+
+-- Получите список городов (без повторов) и минимальный размер комиссионных для каждого из них из таблицы salers.
+SELECT `sname`, MIN(`comm`) 
+FROM `salers` 
+GROUP BY `sname
+```
